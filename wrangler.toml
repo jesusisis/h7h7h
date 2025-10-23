@@ -1,0 +1,29 @@
+name = "ip-geolocation-api"
+main = "src/index.js"
+compatibility_date = "2025-10-21"
+workers_dev = true
+
+# KV namespace for caching (optional but recommended)
+# Create with: npx wrangler kv:namespace create CACHE
+# Then update the 'id' below with the returned ID
+[[kv_namespaces]]
+binding = "CACHE"
+id = "preview_id"  # Replace with your KV namespace ID after creation
+preview_id = "preview_id"
+
+# Environment variables
+[vars]
+API_VERSION = "2.0.0"
+ENABLE_CACHING = "true"
+
+# Node.js compatibility
+compatibility_flags = ["nodejs_compat"]
+
+# Resource limits
+[limits]
+cpu_ms = 50
+
+# Optional: R2 storage for IP database (if needed in future)
+# [[r2_buckets]]
+# binding = "IP_DATABASE"
+# bucket_name = "ip-geolocation-data"
